@@ -3,103 +3,112 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Circle Laundry - Layanan Laundry Premium & Higienis</title>
+    <title>Circle Laundry | Premium Laundry & Care Service</title>
     
-    <!-- Google Fonts -->
+    <!-- Premium Fonts: Outfit (Headings) & Inter (Body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
     
-    <!-- FontAwesome Icons -->
+    <!-- FontAwesome Pro-style Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
         :root {
             --primary: #2563EB;
             --primary-dark: #1D4ED8;
-            --secondary: #0F172A;
-            --accent: #F59E0B;
-            --accent-light: #FEF3C7;
-            --bg-light: #F8FAFC;
+            --primary-light: #DBEAFE;
+            --accent: #06B6D4;
+            --dark: #0F172A;
+            --dark-light: #1E293B;
+            --gray: #64748B;
+            --light: #F8FAFC;
             --white: #FFFFFF;
-            --text-main: #334155;
-            --text-light: #64748B;
+            --success: #10B981;
+            --warning: #F59E0B;
+            
             --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
-            --radius: 12px;
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+            --shadow-glow: 0 0 20px rgba(37, 99, 235, 0.15);
+            
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        
         body {
             font-family: 'Inter', sans-serif;
+            color: var(--dark);
+            background-color: var(--light);
             line-height: 1.6;
-            color: var(--text-main);
-            background-color: var(--bg-light);
             overflow-x: hidden;
         }
 
         h1, h2, h3, h4, h5, h6 {
-            font-family: 'Poppins', sans-serif;
-            color: var(--secondary);
-            line-height: 1.2;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 1280px;
             margin: 0 auto;
-            padding: 0 1.5rem;
+            padding: 0 2rem;
         }
 
-        /* Navigation */
+        /* --- Navigation: Glassmorphism --- */
         nav {
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(0,0,0,0.05);
             position: fixed;
-            width: 100%;
             top: 0;
+            width: 100%;
             z-index: 1000;
-            transition: all 0.3s ease;
+            padding: 1rem 0;
+            transition: all 0.4s ease;
+            background: transparent;
+        }
+
+        nav.scrolled {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: var(--shadow-sm);
+            padding: 0.75rem 0;
         }
 
         .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 1rem 1.5rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
         .logo {
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Outfit', sans-serif;
             font-size: 1.5rem;
             font-weight: 800;
-            color: var(--secondary);
+            color: var(--dark);
             text-decoration: none;
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.75rem;
         }
 
-        .logo i {
-            color: var(--primary);
-            font-size: 1.8rem;
-        }
-
-        .logo span {
-            color: var(--primary);
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            box-shadow: var(--shadow-glow);
         }
 
         .nav-links {
@@ -111,135 +120,105 @@
 
         .nav-links a {
             text-decoration: none;
-            color: var(--text-main);
+            color: var(--dark-light);
             font-weight: 500;
             font-size: 0.95rem;
             transition: color 0.3s;
             position: relative;
         }
 
-        .nav-links a:hover {
-            color: var(--primary);
-        }
+        .nav-links a:hover { color: var(--primary); }
 
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: -4px;
-            left: 0;
-            background-color: var(--primary);
-            transition: width 0.3s;
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        .btn-admin {
-            background: var(--secondary);
+        .btn-nav {
+            background: var(--dark);
             color: var(--white) !important;
             padding: 0.6rem 1.5rem;
             border-radius: 50px;
-            transition: all 0.3s;
             font-weight: 600;
+            transition: all 0.3s;
         }
 
-        .btn-admin:hover {
+        .btn-nav:hover {
             background: var(--primary);
             transform: translateY(-2px);
-            box-shadow: var(--shadow-md);
+            box-shadow: var(--shadow-glow);
         }
 
-        .btn-admin::after { display: none !important; }
-
-        .mobile-menu-btn {
+        .mobile-toggle {
             display: none;
             background: none;
             border: none;
             font-size: 1.5rem;
-            color: var(--secondary);
+            color: var(--dark);
             cursor: pointer;
         }
 
-        /* Hero Section */
+        /* --- Hero Section: Mesh Gradient & Asymmetry --- */
         .hero {
             padding: 10rem 0 6rem;
-            background: linear-gradient(135deg, #EFF6FF 0%, #FFFFFF 100%);
             position: relative;
             overflow: hidden;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
+            background: var(--white);
         }
 
         .hero::before {
             content: '';
             position: absolute;
-            top: -10%;
-            right: -5%;
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, rgba(37,99,235,0.08) 0%, transparent 70%);
+            top: -20%;
+            right: -10%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(37,99,235,0.08) 0%, rgba(6,182,212,0.05) 50%, transparent 70%);
             border-radius: 50%;
             z-index: 0;
+            filter: blur(60px);
         }
 
-        .hero-container {
+        .hero-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: 1.1fr 0.9fr;
             gap: 4rem;
             align-items: center;
             position: relative;
             z-index: 1;
         }
 
-        .badge {
+        .hero-badge {
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            background: var(--accent-light);
-            color: #92400E;
+            background: var(--primary-light);
+            color: var(--primary-dark);
             padding: 0.5rem 1rem;
             border-radius: 50px;
             font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             margin-bottom: 1.5rem;
-            border: 1px solid #FCD34D;
+            border: 1px solid rgba(37, 99, 235, 0.1);
         }
 
         .hero h1 {
-            font-size: 3.5rem;
+            font-size: 4rem;
             margin-bottom: 1.5rem;
-            color: var(--secondary);
+            color: var(--dark);
         }
 
         .hero h1 span {
-            color: var(--primary);
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
             position: relative;
-        }
-
-        .hero h1 span::after {
-            content: '';
-            position: absolute;
-            bottom: 5px;
-            left: 0;
-            width: 100%;
-            height: 12px;
-            background: rgba(245, 158, 11, 0.3);
-            z-index: -1;
-            border-radius: 4px;
         }
 
         .hero p {
             font-size: 1.125rem;
-            color: var(--text-light);
+            color: var(--gray);
             margin-bottom: 2.5rem;
             max-width: 90%;
+            line-height: 1.7;
         }
 
-        .hero-buttons {
+        .hero-actions {
             display: flex;
             gap: 1rem;
             margin-bottom: 3rem;
@@ -249,44 +228,42 @@
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            background: var(--primary);
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
             color: var(--white);
             padding: 1rem 2rem;
             border-radius: 50px;
             text-decoration: none;
-            font-size: 1rem;
             font-weight: 600;
             transition: all 0.3s;
             box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
             border: none;
             cursor: pointer;
+            font-size: 1rem;
         }
 
         .btn-primary:hover {
-            background: var(--primary-dark);
             transform: translateY(-3px);
             box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
         }
 
-        .btn-secondary {
+        .btn-outline {
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            background: var(--white);
-            color: var(--secondary);
+            background: transparent;
+            color: var(--dark);
             padding: 1rem 2rem;
             border-radius: 50px;
             text-decoration: none;
-            font-size: 1rem;
             font-weight: 600;
             transition: all 0.3s;
-            border: 1px solid #E2E8F0;
+            border: 1.5px solid #E2E8F0;
         }
 
-        .btn-secondary:hover {
+        .btn-outline:hover {
             border-color: var(--primary);
             color: var(--primary);
-            transform: translateY(-3px);
+            background: var(--primary-light);
         }
 
         .hero-stats {
@@ -296,155 +273,163 @@
             border-top: 1px solid #E2E8F0;
         }
 
-        .hero-stats .stat strong {
+        .stat-item strong {
             display: block;
-            font-size: 1.5rem;
-            color: var(--secondary);
-            font-family: 'Poppins', sans-serif;
+            font-size: 1.75rem;
+            color: var(--dark);
+            font-family: 'Outfit', sans-serif;
         }
 
-        .hero-stats .stat span {
-            font-size: 0.9rem;
-            color: var(--text-light);
+        .stat-item span {
+            font-size: 0.875rem;
+            color: var(--gray);
+            font-weight: 500;
         }
 
-        .hero-image {
+        .hero-visual {
             position: relative;
         }
 
-        .hero-image img {
-            width: 100%;
-            border-radius: 24px;
-            box-shadow: var(--shadow-xl);
-            transform: perspective(1000px) rotateY(-5deg);
-            transition: transform 0.5s ease;
+        .hero-img-wrapper {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            transform: perspective(1000px) rotateY(-5deg) rotateX(2deg);
+            transition: transform 0.6s ease;
         }
 
-        .hero-image:hover img {
-            transform: perspective(1000px) rotateY(0deg);
+        .hero-img-wrapper:hover {
+            transform: perspective(1000px) rotateY(0deg) rotateX(0deg);
+        }
+
+        .hero-img-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
         }
 
         .floating-card {
             position: absolute;
-            bottom: 30px;
-            left: -30px;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            padding: 1rem 1.5rem;
-            border-radius: 16px;
+            bottom: 40px;
+            left: -40px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(16px);
+            padding: 1.25rem 1.5rem;
+            border-radius: var(--radius-md);
             box-shadow: var(--shadow-lg);
             display: flex;
             align-items: center;
             gap: 1rem;
-            border: 1px solid rgba(255,255,255,0.5);
-            animation: float 3s ease-in-out infinite;
+            border: 1px solid rgba(255,255,255,0.6);
+            animation: float 4s ease-in-out infinite;
+            z-index: 2;
         }
 
-        .floating-card i {
-            font-size: 2rem;
-            color: #10B981;
-        }
-
-        .floating-card strong {
-            display: block;
-            font-size: 0.95rem;
-            color: var(--secondary);
-        }
-
-        .floating-card span {
-            font-size: 0.8rem;
-            color: var(--text-light);
+        .floating-card-icon {
+            width: 48px;
+            height: 48px;
+            background: #D1FAE5;
+            color: var(--success);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
         }
 
         @keyframes float {
             0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
+            50% { transform: translateY(-12px); }
         }
 
-        /* Sections General */
-        section {
-            padding: 6rem 0;
-        }
-
+        /* --- Services Section: Clean Cards --- */
+        .section { padding: 7rem 0; }
+        
         .section-header {
             text-align: center;
-            max-width: 600px;
+            max-width: 650px;
             margin: 0 auto 4rem;
         }
 
-        .section-header h2 {
-            font-size: 2.5rem;
+        .section-tag {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
             margin-bottom: 1rem;
-            color: var(--secondary);
+            display: block;
+        }
+
+        .section-header h2 {
+            font-size: 2.75rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
         }
 
         .section-header p {
-            color: var(--text-light);
-            font-size: 1.1rem;
-        }
-
-        /* Services Section */
-        .services {
-            background: var(--white);
+            color: var(--gray);
+            font-size: 1.125rem;
         }
 
         .services-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            grid-template-columns: repeat(3, 1fr);
             gap: 2rem;
         }
 
         .service-card {
             background: var(--white);
             padding: 2.5rem;
-            border-radius: var(--radius);
-            border: 1px solid #E2E8F0;
-            text-align: center;
+            border-radius: var(--radius-md);
+            border: 1px solid #F1F5F9;
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             position: relative;
             overflow: hidden;
         }
 
-        .service-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 4px;
-            background: var(--primary);
-            transform: scaleX(0);
-            transition: transform 0.4s;
-        }
-
         .service-card:hover {
             transform: translateY(-8px);
-            box-shadow: var(--shadow-xl);
+            box-shadow: var(--shadow-lg);
             border-color: transparent;
         }
 
-        .service-card:hover::before {
-            transform: scaleX(1);
+        .service-card.featured {
+            border: 2px solid var(--primary);
+            background: linear-gradient(to bottom, #FFFFFF, #F8FAFC);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: var(--primary);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
         }
 
         .service-icon {
-            width: 80px;
-            height: 80px;
-            background: #EFF6FF;
-            border-radius: 50%;
+            width: 64px;
+            height: 64px;
+            background: var(--primary-light);
+            color: var(--primary);
+            border-radius: 16px;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 0 auto 1.5rem;
-            font-size: 2rem;
-            color: var(--primary);
+            font-size: 1.75rem;
+            margin-bottom: 1.5rem;
             transition: all 0.3s;
         }
 
         .service-card:hover .service-icon {
             background: var(--primary);
-            color: var(--white);
-            transform: rotateY(360deg);
+            color: white;
+            transform: scale(1.1) rotate(5deg);
         }
 
         .service-card h3 {
@@ -453,27 +438,28 @@
         }
 
         .service-card p {
-            color: var(--text-light);
+            color: var(--gray);
             font-size: 0.95rem;
             margin-bottom: 1.5rem;
+            line-height: 1.6;
         }
 
-        .service-price {
+        .price-tag {
             font-size: 2rem;
-            color: var(--primary);
-            font-weight: 700;
-            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            color: var(--dark);
+            font-family: 'Outfit', sans-serif;
         }
 
-        .service-price span {
+        .price-tag span {
             font-size: 1rem;
-            color: var(--text-light);
             font-weight: 500;
+            color: var(--gray);
         }
 
-        /* Features Section */
+        /* --- Features Section: Dark Mode Contrast --- */
         .features {
-            background: var(--secondary);
+            background: var(--dark);
             color: var(--white);
             position: relative;
             overflow: hidden;
@@ -486,78 +472,74 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: url('https://www.transparenttextures.com/patterns/cubes.png');
-            opacity: 0.05;
+            background: radial-gradient(circle at 10% 20%, rgba(37, 99, 235, 0.15) 0%, transparent 40%),
+                        radial-gradient(circle at 90% 80%, rgba(6, 182, 212, 0.1) 0%, transparent 40%);
         }
 
-        .features .section-header h2 {
-            color: var(--white);
-        }
-
-        .features .section-header p {
-            color: #94A3B8;
-        }
+        .features .section-header h2 { color: var(--white); }
+        .features .section-header p { color: #94A3B8; }
 
         .features-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
             position: relative;
             z-index: 1;
         }
 
-        .feature-card {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
+        .feature-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
             padding: 2rem;
-            border-radius: var(--radius);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-md);
             text-align: center;
             transition: all 0.3s;
         }
 
-        .feature-card:hover {
-            background: rgba(255, 255, 255, 0.1);
+        .feature-box:hover {
+            background: rgba(255, 255, 255, 0.08);
             transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.2);
         }
 
-        .feature-icon {
-            width: 60px;
-            height: 60px;
-            background: var(--primary);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 1.5rem;
-            font-size: 1.5rem;
-            color: var(--white);
+        .feature-box i {
+            font-size: 2rem;
+            margin-bottom: 1.25rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
-        .feature-card h3 {
-            color: var(--white);
-            margin-bottom: 0.75rem;
+        .feature-box h3 {
             font-size: 1.1rem;
+            margin-bottom: 0.75rem;
+            color: var(--white);
         }
 
-        .feature-card p {
-            color: #94A3B8;
+        .feature-box p {
             font-size: 0.9rem;
+            color: #94A3B8;
+            line-height: 1.6;
         }
 
-        /* Order Form Section */
+        /* --- Order Section: Split Layout with Live Estimate --- */
         .order-section {
-            background: linear-gradient(to bottom, var(--bg-light), var(--white));
+            background: linear-gradient(to bottom, var(--light), var(--white));
         }
 
         .order-wrapper {
-            max-width: 800px;
-            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 3rem;
             background: var(--white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid #F1F5F9;
+            overflow: hidden;
+        }
+
+        .order-form-container {
             padding: 3rem;
-            border-radius: 24px;
-            box-shadow: var(--shadow-xl);
-            border: 1px solid #E2E8F0;
         }
 
         .form-grid {
@@ -566,39 +548,47 @@
             gap: 1.5rem;
         }
 
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-        .form-group.full-width {
-            grid-column: 1 / -1;
-        }
+        .form-group { margin-bottom: 1.25rem; }
+        .form-group.full { grid-column: 1 / -1; }
 
         .form-group label {
             display: block;
             margin-bottom: 0.5rem;
             font-weight: 600;
-            color: var(--secondary);
+            color: var(--dark);
             font-size: 0.9rem;
         }
 
-        .form-group label i {
-            color: var(--primary);
-            margin-right: 0.5rem;
-            width: 20px;
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+            transition: color 0.3s;
         }
 
         .form-group input,
         .form-group select,
         .form-group textarea {
             width: 100%;
-            padding: 0.875rem 1rem;
-            border: 1px solid #E2E8F0;
-            border-radius: 8px;
-            font-size: 1rem;
+            padding: 0.875rem 1rem 0.875rem 2.75rem;
+            border: 1.5px solid #E2E8F0;
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
             transition: all 0.3s;
             font-family: inherit;
             background: #F8FAFC;
+        }
+
+        .form-group textarea {
+            padding-left: 1rem;
+            resize: vertical;
+            min-height: 100px;
         }
 
         .form-group input:focus,
@@ -607,55 +597,116 @@
             outline: none;
             border-color: var(--primary);
             background: var(--white);
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-group input:focus + i,
+        .form-group select:focus + i {
+            color: var(--primary);
+        }
+
+        .estimate-card {
+            background: var(--dark);
+            color: var(--white);
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .estimate-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(37,99,235,0.3) 0%, transparent 70%);
+        }
+
+        .estimate-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .estimate-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: var(--white);
+        }
+
+        .estimate-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.95rem;
+            color: #CBD5E1;
+        }
+
+        .estimate-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 2px dashed rgba(255,255,255,0.2);
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--white);
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .estimate-total span:last-child {
+            color: var(--accent);
+            font-size: 1.5rem;
         }
 
         .btn-submit {
             width: 100%;
-            background: var(--primary);
+            background: var(--success);
             color: var(--white);
             padding: 1rem;
             border: none;
-            border-radius: 8px;
-            font-size: 1.1rem;
-            font-weight: 600;
+            border-radius: var(--radius-sm);
+            font-size: 1.05rem;
+            font-weight: 700;
             cursor: pointer;
             transition: all 0.3s;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 0.5rem;
+            gap: 0.75rem;
+            margin-top: 1rem;
         }
 
         .btn-submit:hover {
-            background: var(--primary-dark);
+            background: #059669;
             transform: translateY(-2px);
-            box-shadow: var(--shadow-lg);
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
         }
 
-        /* Footer */
+        /* --- Footer --- */
         footer {
-            background: var(--secondary);
-            color: #94A3B8;
-            padding: 4rem 0 2rem;
+            background: var(--white);
+            border-top: 1px solid #F1F5F9;
+            padding: 5rem 0 2rem;
         }
 
-        .footer-content {
+        .footer-grid {
             display: grid;
-            grid-template-columns: 2fr 1fr 1fr;
-            gap: 4rem;
-            margin-bottom: 3rem;
-        }
-
-        .footer-brand .logo {
-            color: var(--white);
-            margin-bottom: 1rem;
-            display: inline-block;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
         }
 
         .footer-brand p {
-            margin-bottom: 1.5rem;
-            line-height: 1.8;
+            color: var(--gray);
+            margin: 1.5rem 0;
+            line-height: 1.7;
+            max-width: 300px;
         }
 
         .social-links {
@@ -666,65 +717,60 @@
         .social-links a {
             width: 40px;
             height: 40px;
-            background: rgba(255,255,255,0.1);
+            background: var(--light);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--white);
+            color: var(--dark);
             text-decoration: none;
             transition: all 0.3s;
+            border: 1px solid #E2E8F0;
         }
 
         .social-links a:hover {
             background: var(--primary);
+            color: white;
+            border-color: var(--primary);
             transform: translateY(-3px);
         }
 
-        .footer-section h3 {
-            color: var(--white);
+        .footer-col h4 {
+            font-size: 1rem;
             margin-bottom: 1.5rem;
-            font-size: 1.1rem;
+            color: var(--dark);
         }
 
-        .footer-section ul {
-            list-style: none;
-        }
-
-        .footer-section ul li {
-            margin-bottom: 0.75rem;
-        }
-
-        .footer-section a {
-            color: #94A3B8;
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 0.75rem; }
+        
+        .footer-col a {
+            color: var(--gray);
             text-decoration: none;
             transition: color 0.3s;
             display: flex;
             align-items: center;
             gap: 0.5rem;
+            font-size: 0.95rem;
         }
 
-        .footer-section a:hover {
-            color: var(--white);
-        }
+        .footer-col a:hover { color: var(--primary); }
 
         .footer-bottom {
             text-align: center;
             padding-top: 2rem;
-            border-top: 1px solid rgba(255,255,255,0.1);
+            border-top: 1px solid #F1F5F9;
+            color: var(--gray);
             font-size: 0.9rem;
         }
 
-        /* Admin Login Modal */
-        .admin-login {
+        /* --- Admin Modal & Dashboard (Polished) --- */
+        .modal-overlay {
             display: none;
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(15, 23, 42, 0.8);
-            backdrop-filter: blur(5px);
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
             z-index: 2000;
             justify-content: center;
             align-items: center;
@@ -732,54 +778,31 @@
             transition: opacity 0.3s;
         }
 
-        .admin-login.active {
-            display: flex;
-            opacity: 1;
-        }
+        .modal-overlay.active { display: flex; opacity: 1; }
 
-        .login-box {
+        .modal-box {
             background: var(--white);
-            padding: 3rem;
-            border-radius: 24px;
+            padding: 2.5rem;
+            border-radius: var(--radius-md);
             width: 90%;
             max-width: 420px;
-            box-shadow: var(--shadow-xl);
-            transform: scale(0.9);
+            box-shadow: var(--shadow-lg);
+            transform: scale(0.95);
             transition: transform 0.3s;
         }
 
-        .admin-login.active .login-box {
-            transform: scale(1);
-        }
+        .modal-overlay.active .modal-box { transform: scale(1); }
 
-        .login-box h2 {
-            text-align: center;
-            margin-bottom: 0.5rem;
-        }
-
-        .login-subtitle {
-            text-align: center;
-            color: var(--text-light);
-            margin-bottom: 2rem;
-            font-size: 0.9rem;
-        }
-
-        /* Admin Dashboard */
         .admin-dashboard {
             display: none;
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            top: 0; left: 0; width: 100%; height: 100%;
             background: #F1F5F9;
             z-index: 1500;
             overflow-y: auto;
         }
 
-        .admin-dashboard.active {
-            display: block;
-        }
+        .admin-dashboard.active { display: block; }
 
         .admin-header {
             background: var(--white);
@@ -791,24 +814,14 @@
             top: 0;
             z-index: 10;
             box-shadow: var(--shadow-sm);
+            border-bottom: 1px solid #E2E8F0;
         }
 
-        .admin-header h2 {
-            font-size: 1.25rem;
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .admin-content {
-            padding: 2rem;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
+        .admin-content { padding: 2rem; max-width: 1400px; margin: 0 auto; }
 
         .stats-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            grid-template-columns: repeat(4, 1fr);
             gap: 1.5rem;
             margin-bottom: 2rem;
         }
@@ -816,92 +829,63 @@
         .stat-card {
             background: var(--white);
             padding: 1.5rem;
-            border-radius: var(--radius);
+            border-radius: var(--radius-md);
             box-shadow: var(--shadow-sm);
+            border: 1px solid #F1F5F9;
             display: flex;
             align-items: center;
             gap: 1rem;
-            border: 1px solid #E2E8F0;
         }
 
         .stat-icon {
-            width: 50px;
-            height: 50px;
+            width: 48px; height: 48px;
             border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            display: flex; align-items: center; justify-content: center;
             font-size: 1.25rem;
         }
+        .stat-icon.blue { background: #DBEAFE; color: var(--primary); }
+        .stat-icon.yellow { background: #FEF3C7; color: var(--warning); }
+        .stat-icon.green { background: #D1FAE5; color: var(--success); }
+        .stat-icon.purple { background: #E0E7FF; color: #4F46E5; }
 
-        .stat-icon.blue { background: #EFF6FF; color: var(--primary); }
-        .stat-icon.yellow { background: #FEF3C7; color: #D97706; }
-        .stat-icon.green { background: #D1FAE5; color: #059669; }
-        .stat-icon.purple { background: #F3E8FF; color: #7C3AED; }
+        .stat-info h3 { font-size: 0.875rem; color: var(--gray); font-weight: 500; font-family: 'Inter', sans-serif; }
+        .stat-info .number { font-size: 1.5rem; font-weight: 800; color: var(--dark); font-family: 'Outfit', sans-serif; }
 
-        .stat-info h3 {
-            font-size: 0.875rem;
-            color: var(--text-light);
-            font-weight: 500;
-            margin-bottom: 0.25rem;
-        }
-
-        .stat-info .number {
-            font-size: 1.5rem;
-            color: var(--secondary);
-            font-weight: 700;
-            font-family: 'Poppins', sans-serif;
-        }
-
-        .orders-table {
+        .data-table-container {
             background: var(--white);
-            padding: 2rem;
-            border-radius: var(--radius);
+            border-radius: var(--radius-md);
             box-shadow: var(--shadow-sm);
-            border: 1px solid #E2E8F0;
-            overflow-x: auto;
+            border: 1px solid #F1F5F9;
+            overflow: hidden;
         }
 
         .table-header {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid #F1F5F9;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 1.5rem;
         }
 
-        .table-header h3 {
-            font-size: 1.1rem;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 800px;
-        }
-
-        th, td {
-            padding: 1rem;
-            text-align: left;
-            border-bottom: 1px solid #E2E8F0;
-        }
-
+        table { width: 100%; border-collapse: collapse; min-width: 800px; }
         th {
             background: #F8FAFC;
-            color: var(--text-light);
+            color: var(--gray);
             font-weight: 600;
-            font-size: 0.875rem;
+            font-size: 0.8rem;
             text-transform: uppercase;
             letter-spacing: 0.05em;
+            padding: 1rem 2rem;
+            text-align: left;
         }
-
         td {
+            padding: 1rem 2rem;
+            border-bottom: 1px solid #F1F5F9;
             font-size: 0.95rem;
-            color: var(--text-main);
+            color: var(--dark-light);
         }
-
-        tr:hover td {
-            background: #F8FAFC;
-        }
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: #F8FAFC; }
 
         .status-badge {
             padding: 0.35rem 0.75rem;
@@ -910,7 +894,6 @@
             font-weight: 600;
             display: inline-block;
         }
-
         .status-pending { background: #FEF3C7; color: #92400E; }
         .status-process { background: #DBEAFE; color: #1E40AF; }
         .status-done { background: #D1FAE5; color: #065F46; }
@@ -918,7 +901,7 @@
         .btn-action {
             background: var(--white);
             color: var(--primary);
-            border: 1px solid var(--primary);
+            border: 1px solid #DBEAFE;
             padding: 0.4rem 0.8rem;
             border-radius: 6px;
             cursor: pointer;
@@ -926,104 +909,63 @@
             font-weight: 600;
             transition: all 0.2s;
         }
+        .btn-action:hover { background: var(--primary); color: white; }
 
-        .btn-action:hover {
-            background: var(--primary);
-            color: var(--white);
-        }
-
-        .btn-close {
-            background: #F1F5F9;
-            color: var(--text-main);
-            border: none;
-            padding: 0.6rem 1.2rem;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: all 0.2s;
-        }
-
-        .btn-close:hover {
-            background: #E2E8F0;
-        }
-
-        /* Scroll Reveal Animation */
+        /* --- Animations --- */
         .reveal {
             opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
         }
+        .reveal.active { opacity: 1; transform: translateY(0); }
 
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Responsive */
-        @media (max-width: 968px) {
-            .hero-container {
-                grid-template-columns: 1fr;
-                text-align: center;
-                gap: 3rem;
-            }
-
-            .hero h1 { font-size: 2.5rem; }
+        /* --- Responsive --- */
+        @media (max-width: 1024px) {
+            .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 3rem; }
             .hero p { margin: 0 auto 2rem; }
-            .hero-buttons { justify-content: center; }
+            .hero-actions { justify-content: center; }
             .hero-stats { justify-content: center; }
-            
-            .hero-image {
-                max-width: 500px;
-                margin: 0 auto;
-            }
-            
-            .floating-card {
-                left: 0;
-                bottom: -20px;
-            }
-
-            .footer-content {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
+            .hero-visual { max-width: 600px; margin: 0 auto; }
+            .floating-card { left: 0; bottom: -20px; }
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .features-grid { grid-template-columns: repeat(2, 1fr); }
+            .order-wrapper { grid-template-columns: 1fr; }
+            .estimate-card { order: -1; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
         }
 
         @media (max-width: 768px) {
-            .mobile-menu-btn { display: block; }
-            
+            .mobile-toggle { display: block; }
             .nav-links {
                 display: none;
                 position: absolute;
-                top: 100%;
-                left: 0;
-                width: 100%;
+                top: 100%; left: 0; width: 100%;
                 background: var(--white);
                 flex-direction: column;
-                padding: 1.5rem;
+                padding: 2rem;
                 box-shadow: var(--shadow-lg);
                 gap: 1.5rem;
-                border-top: 1px solid #E2E8F0;
+                border-top: 1px solid #F1F5F9;
             }
-
             .nav-links.active { display: flex; }
-
+            .hero h1 { font-size: 2.75rem; }
+            .services-grid, .features-grid { grid-template-columns: 1fr; }
             .form-grid { grid-template-columns: 1fr; }
-            
-            .order-wrapper { padding: 2rem 1.5rem; }
-            
-            .section-header h2 { font-size: 2rem; }
+            .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
         }
     </style>
 </head>
 <body>
+
     <!-- Navigation -->
-    <nav>
-        <div class="nav-container">
+    <nav id="navbar">
+        <div class="container nav-container">
             <a href="#" class="logo">
-                <i class="fas fa-soap"></i>
-                CIRCLE <span>LAUNDRY</span>
+                <div class="logo-icon"><i class="fas fa-soap"></i></div>
+                CIRCLE
             </a>
-            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+            <button class="mobile-toggle" onclick="toggleMobileMenu()">
                 <i class="fas fa-bars"></i>
             </button>
             <ul class="nav-links" id="navLinks">
@@ -1031,50 +973,54 @@
                 <li><a href="#services">Layanan</a></li>
                 <li><a href="#features">Keunggulan</a></li>
                 <li><a href="#order">Pesan</a></li>
-                <li><a href="#" class="btn-admin" onclick="showAdminLogin()"><i class="fas fa-lock"></i> Admin</a></li>
+                <li><a href="#" class="btn-nav" onclick="showAdminLogin()"><i class="fas fa-lock"></i> Admin</a></li>
             </ul>
         </div>
     </nav>
 
     <!-- Hero Section -->
     <section class="hero" id="home">
-        <div class="container hero-container">
+        <div class="container hero-grid">
             <div class="hero-content reveal">
-                <div class="badge">
+                <div class="hero-badge">
                     <i class="fas fa-star"></i> Layanan Laundry Premium #1 di Bogor
                 </div>
                 <h1>Nyuci Itu Berat, <br><span>Biar Kami Saja</span></h1>
-                <p>Nikmati pakaian bersih, wangi, dan rapi tanpa repot. Layanan antar-jemput gratis dengan standar higienis terbaik untuk keluarga Anda.</p>
-                <div class="hero-buttons">
+                <p>Nikmati pakaian bersih, wangi, dan rapi tanpa repot. Layanan antar-jemput gratis dengan standar higienis terbaik dan deterjen premium untuk keluarga Anda.</p>
+                <div class="hero-actions">
                     <a href="#order" class="btn-primary">
                         Pesan Sekarang <i class="fas fa-arrow-right"></i>
                     </a>
-                    <a href="#services" class="btn-secondary">
+                    <a href="#services" class="btn-outline">
                         Lihat Layanan
                     </a>
                 </div>
                 <div class="hero-stats">
-                    <div class="stat">
-                        <strong>500+</strong>
+                    <div class="stat-item">
+                        <strong>2,500+</strong>
                         <span>Pelanggan Puas</span>
                     </div>
-                    <div class="stat">
-                        <strong>4.9</strong>
+                    <div class="stat-item">
+                        <strong>4.9/5</strong>
                         <span>Rating Google</span>
                     </div>
-                    <div class="stat">
+                    <div class="stat-item">
                         <strong>3 Jam</strong>
                         <span>Layanan Express</span>
                     </div>
                 </div>
             </div>
-            <div class="hero-image reveal">
-                <img src="https://images.unsplash.com/photo-1545173168-9f1947eebb8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Laundry Service">
+            <div class="hero-visual reveal">
+                <div class="hero-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1545173168-9f1947eebb8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Premium Laundry Service">
+                </div>
                 <div class="floating-card">
-                    <i class="fas fa-check-circle"></i>
+                    <div class="floating-card-icon">
+                        <i class="fas fa-check"></i>
+                    </div>
                     <div>
-                        <strong>100% Higienis</strong>
-                        <span>1 Mesin 1 Pelanggan</span>
+                        <strong style="display: block; color: var(--dark); font-size: 0.95rem;">100% Higienis</strong>
+                        <span style="font-size: 0.8rem; color: var(--gray);">1 Mesin 1 Pelanggan</span>
                     </div>
                 </div>
             </div>
@@ -1082,129 +1028,165 @@
     </section>
 
     <!-- Services Section -->
-    <section class="services" id="services">
+    <section class="section" id="services" style="background: var(--light);">
         <div class="container">
             <div class="section-header reveal">
-                <h2>Layanan Kami</h2>
+                <span class="section-tag">Layanan Kami</span>
+                <h2>Solusi Perawatan Pakaian Terbaik</h2>
                 <p>Pilih layanan yang sesuai dengan kebutuhan Anda. Semua layanan menggunakan deterjen premium dan pewangi tahan lama.</p>
             </div>
             <div class="services-grid">
                 <div class="service-card reveal">
-                    <div class="service-icon">
-                        <i class="fas fa-tshirt"></i>
-                    </div>
+                    <div class="service-icon"><i class="fas fa-tshirt"></i></div>
                     <h3>Cuci Setrika Reguler</h3>
-                    <p>Layanan cuci dan setrika standar dengan kualitas terbaik. Cocok untuk kebutuhan harian.</p>
-                    <div class="service-price">Rp 6.000<span>/kg</span></div>
+                    <p>Layanan cuci dan setrika standar dengan kualitas terbaik. Cocok untuk kebutuhan harian keluarga Anda.</p>
+                    <div class="price-tag">Rp 6.000<span>/kg</span></div>
                 </div>
-                <div class="service-card reveal">
-                    <div class="service-icon">
-                        <i class="fas fa-iron"></i>
-                    </div>
-                    <h3>Setrika Saja</h3>
-                    <p>Hanya layanan setrika uap profesional untuk pakaian yang sudah dicuci bersih.</p>
-                    <div class="service-price">Rp 4.000<span>/kg</span></div>
-                </div>
-                <div class="service-card reveal">
-                    <div class="service-icon">
-                        <i class="fas fa-bolt"></i>
-                    </div>
+                <div class="service-card featured reveal">
+                    <div class="popular-badge">PALING LARIS</div>
+                    <div class="service-icon"><i class="fas fa-bolt"></i></div>
                     <h3>Express 3 Jam</h3>
-                    <p>Layanan super cepat selesai dalam 3 jam untuk kebutuhan mendesak Anda.</p>
-                    <div class="service-price">Rp 10.000<span>/kg</span></div>
+                    <p>Layanan super cepat selesai dalam 3 jam. Sempurna untuk kebutuhan mendesak atau perjalanan dadakan.</p>
+                    <div class="price-tag">Rp 10.000<span>/kg</span></div>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon"><i class="fas fa-iron"></i></div>
+                    <h3>Setrika Uap Premium</h3>
+                    <p>Hanya layanan setrika uap profesional untuk pakaian yang sudah dicuci bersih, hasil rapi dan wangi.</p>
+                    <div class="price-tag">Rp 4.000<span>/kg</span></div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Features Section -->
-    <section class="features" id="features">
+    <section class="section features" id="features">
         <div class="container">
             <div class="section-header reveal">
-                <h2>Mengapa Memilih Kami?</h2>
-                <p>Kami berkomitmen memberikan pengalaman laundry terbaik dengan standar kualitas tinggi.</p>
+                <span class="section-tag" style="color: var(--accent);">Mengapa Memilih Kami?</span>
+                <h2>Standar Kualitas yang Berbeda</h2>
+                <p>Kami berkomitmen memberikan pengalaman laundry terbaik dengan transparansi dan teknologi modern.</p>
             </div>
             <div class="features-grid">
-                <div class="feature-card reveal">
-                    <div class="feature-icon">
-                        <i class="fas fa-shield-virus"></i>
-                    </div>
-                    <h3>Higienis & Bebas Kuman</h3>
-                    <p>Pakaian dicuci dengan standar kebersihan tinggi dan disinfeksi menyeluruh.</p>
+                <div class="feature-box reveal">
+                    <i class="fas fa-shield-virus"></i>
+                    <h3>Higienis & Disinfeksi</h3>
+                    <p>Pakaian dicuci dengan standar kebersihan tinggi dan disinfeksi menyeluruh untuk membunuh kuman.</p>
                 </div>
-                <div class="feature-card reveal">
-                    <div class="feature-icon">
-                        <i class="fas fa-user-shield"></i>
-                    </div>
+                <div class="feature-box reveal">
+                    <i class="fas fa-user-shield"></i>
                     <h3>1 Mesin 1 Pelanggan</h3>
-                    <p>Privasi dan kebersihan terjaga, tidak tercampur dengan pakaian pelanggan lain.</p>
+                    <p>Privasi dan kebersihan terjaga maksimal. Pakaian Anda tidak akan tercampur dengan pelanggan lain.</p>
                 </div>
-                <div class="feature-card reveal">
-                    <div class="feature-icon">
-                        <i class="fas fa-motorcycle"></i>
-                    </div>
+                <div class="feature-box reveal">
+                    <i class="fas fa-motorcycle"></i>
                     <h3>Gratis Antar Jemput</h3>
-                    <p>Kami jemput dan antar laundry Anda tanpa biaya tambahan untuk area tertentu.</p>
+                    <p>Kami jemput dan antar laundry Anda tanpa biaya tambahan untuk area radius 5km dari outlet.</p>
                 </div>
-                <div class="feature-card reveal">
-                    <div class="feature-icon">
-                        <i class="fas fa-stopwatch"></i>
-                    </div>
-                    <h3>Tepat Waktu</h3>
-                    <p>Jaminan selesai sesuai jadwal yang dijanjikan, bahkan untuk layanan express.</p>
+                <div class="feature-box reveal">
+                    <i class="fas fa-stopwatch"></i>
+                    <h3>Garansi Tepat Waktu</h3>
+                    <p>Jaminan selesai sesuai jadwal yang dijanjikan. Keterlambatan? Kami berikan diskon khusus.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Order Form Section -->
-    <section class="order-section" id="order">
+    <section class="section order-section" id="order">
         <div class="container">
             <div class="section-header reveal">
-                <h2>Pesan Sekarang</h2>
-                <p>Isi formulir di bawah ini dan kami akan segera menghubungi Anda via WhatsApp.</p>
+                <span class="section-tag">Pemesanan Mudah</span>
+                <h2>Siap Mencuci Pakaian Anda?</h2>
+                <p>Isi formulir di bawah ini. Harga akan terhitung otomatis, dan Anda akan diarahkan ke WhatsApp kami.</p>
             </div>
+            
             <div class="order-wrapper reveal">
-                <form id="orderForm">
-                    <div class="form-grid">
-                        <div class="form-group">
-                            <label><i class="fas fa-user"></i> Nama Lengkap</label>
-                            <input type="text" id="customerName" placeholder="Masukkan nama Anda" required>
+                <div class="order-form-container">
+                    <form id="orderForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Nama Lengkap</label>
+                                <div class="input-wrapper">
+                                    <input type="text" id="customerName" placeholder="Masukkan nama Anda" required>
+                                    <i class="fas fa-user"></i>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Nomor WhatsApp</label>
+                                <div class="input-wrapper">
+                                    <input type="tel" id="customerPhone" placeholder="08xxxxxxxxxx" required>
+                                    <i class="fab fa-whatsapp"></i>
+                                </div>
+                            </div>
+                            <div class="form-group full">
+                                <label>Alamat Lengkap</label>
+                                <textarea id="customerAddress" placeholder="Nama jalan, nomor rumah, patokan terdekat..." required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Pilih Layanan</label>
+                                <div class="input-wrapper">
+                                    <select id="serviceType" required onchange="calculateEstimate()">
+                                        <option value="">-- Pilih Layanan --</option>
+                                        <option value="cuci-setrika" data-price="6000">Cuci Setrika Reguler (Rp 6.000/kg)</option>
+                                        <option value="setrika" data-price="4000">Setrika Uap Premium (Rp 4.000/kg)</option>
+                                        <option value="express" data-price="10000">Express 3 Jam (Rp 10.000/kg)</option>
+                                    </select>
+                                    <i class="fas fa-concierge-bell"></i>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Estimasi Berat (kg)</label>
+                                <div class="input-wrapper">
+                                    <input type="number" id="weight" min="1" placeholder="Contoh: 5" required oninput="calculateEstimate()">
+                                    <i class="fas fa-weight-hanging"></i>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Jadwal Penjemputan</label>
+                                <div class="input-wrapper">
+                                    <input type="date" id="pickupDate" required>
+                                    <i class="fas fa-calendar-alt"></i>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Catatan Tambahan</label>
+                                <div class="input-wrapper">
+                                    <input type="text" id="notes" placeholder="Contoh: Pisahkan warna putih dan berwarna">
+                                    <i class="fas fa-sticky-note"></i>
+                                </div>
+                            </div>
                         </div>
-                        <div class="form-group">
-                            <label><i class="fab fa-whatsapp"></i> Nomor WhatsApp</label>
-                            <input type="tel" id="customerPhone" placeholder="08xxxxxxxxxx" required>
+                        <button type="submit" class="btn-submit">
+                            <i class="fab fa-whatsapp"></i> Kirim Pesanan via WhatsApp
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="estimate-card">
+                    <div class="estimate-content">
+                        <h3><i class="fas fa-receipt"></i> Estimasi Biaya</h3>
+                        <div class="estimate-row">
+                            <span>Layanan</span>
+                            <span id="est-service">-</span>
                         </div>
-                        <div class="form-group full-width">
-                            <label><i class="fas fa-map-marker-alt"></i> Alamat Lengkap</label>
-                            <textarea id="customerAddress" rows="3" placeholder="Nama jalan, nomor rumah, patokan..." required></textarea>
+                        <div class="estimate-row">
+                            <span>Estimasi Berat</span>
+                            <span id="est-weight">0 kg</span>
                         </div>
-                        <div class="form-group">
-                            <label><i class="fas fa-concierge-bell"></i> Pilih Layanan</label>
-                            <select id="serviceType" required>
-                                <option value="">-- Pilih Layanan --</option>
-                                <option value="cuci-setrika">Cuci Setrika Reguler - Rp 6.000/kg</option>
-                                <option value="setrika">Setrika Saja - Rp 4.000/kg</option>
-                                <option value="express">Express 3 Jam - Rp 10.000/kg</option>
-                            </select>
+                        <div class="estimate-row">
+                            <span>Harga per Kg</span>
+                            <span id="est-price">Rp 0</span>
                         </div>
-                        <div class="form-group">
-                            <label><i class="fas fa-weight-hanging"></i> Estimasi Berat (kg)</label>
-                            <input type="number" id="weight" min="1" placeholder="Contoh: 5" required>
+                        <div class="estimate-total">
+                            <span>Total Estimasi</span>
+                            <span id="est-total">Rp 0</span>
                         </div>
-                        <div class="form-group">
-                            <label><i class="fas fa-calendar-alt"></i> Jadwal Penjemputan</label>
-                            <input type="date" id="pickupDate" required>
-                        </div>
-                        <div class="form-group">
-                            <label><i class="fas fa-sticky-note"></i> Catatan Tambahan</label>
-                            <input type="text" id="notes" placeholder="Contoh: Pisahkan warna putih dan berwarna">
-                        </div>
+                        <p style="margin-top: 1.5rem; font-size: 0.85rem; color: #94A3B8; line-height: 1.5;">
+                            *Total akhir akan dikonfirmasi setelah penimbangan oleh tim kami saat penjemputan.
+                        </p>
                     </div>
-                    <button type="submit" class="btn-submit" style="margin-top: 1rem;">
-                        <i class="fab fa-whatsapp"></i> Kirim Pesanan via WhatsApp
-                    </button>
-                </form>
+                </div>
             </div>
         </div>
     </section>
@@ -1212,11 +1194,11 @@
     <!-- Footer -->
     <footer>
         <div class="container">
-            <div class="footer-content">
+            <div class="footer-grid">
                 <div class="footer-brand">
                     <a href="#" class="logo">
-                        <i class="fas fa-soap"></i>
-                        CIRCLE <span>LAUNDRY</span>
+                        <div class="logo-icon"><i class="fas fa-soap"></i></div>
+                        CIRCLE
                     </a>
                     <p>Solusi laundry profesional dengan kualitas terbaik. Kami hadir untuk membuat hidup Anda lebih mudah dan pakaian Anda lebih terawat.</p>
                     <div class="social-links">
@@ -1225,21 +1207,30 @@
                         <a href="#"><i class="fab fa-whatsapp"></i></a>
                     </div>
                 </div>
-                <div class="footer-section">
-                    <h3>Kontak Kami</h3>
+                <div class="footer-col">
+                    <h4>Navigasi</h4>
+                    <ul>
+                        <li><a href="#home">Beranda</a></li>
+                        <li><a href="#services">Layanan</a></li>
+                        <li><a href="#features">Keunggulan</a></li>
+                        <li><a href="#order">Pesan Sekarang</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Layanan</h4>
+                    <ul>
+                        <li><a href="#">Cuci Setrika Reguler</a></li>
+                        <li><a href="#">Express 3 Jam</a></li>
+                        <li><a href="#">Setrika Uap Premium</a></li>
+                        <li><a href="#">Cuci Bedcover & Sepatu</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Kontak Kami</h4>
                     <ul>
                         <li><a href="#"><i class="fas fa-map-marker-alt"></i> Jl. Cikaung Desa Cijujung, Kab. Bogor</a></li>
                         <li><a href="#"><i class="fab fa-whatsapp"></i> 08**********</a></li>
                         <li><a href="#"><i class="fas fa-clock"></i> Buka: 08.00 - 21.00 WIB</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h3>Layanan</h3>
-                    <ul>
-                        <li><a href="#services">Cuci Setrika Reguler</a></li>
-                        <li><a href="#services">Setrika Saja</a></li>
-                        <li><a href="#services">Express 3 Jam</a></li>
-                        <li><a href="#services">Cuci Bedcover & Sepatu</a></li>
                     </ul>
                 </div>
             </div>
@@ -1250,33 +1241,50 @@
     </footer>
 
     <!-- Admin Login Modal -->
-    <div class="admin-login" id="adminLogin">
-        <div class="login-box">
-            <h2><i class="fas fa-lock" style="color: var(--primary);"></i> Admin Login</h2>
-            <p class="login-subtitle">Masuk untuk mengelola pesanan</p>
+    <div class="modal-overlay" id="adminLogin">
+        <div class="modal-box">
+            <div style="text-align: center; margin-bottom: 1.5rem;">
+                <div class="logo-icon" style="margin: 0 auto 1rem; width: 56px; height: 56px; font-size: 1.5rem;">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <h2 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Admin Login</h2>
+                <p style="color: var(--gray); font-size: 0.9rem;">Masuk untuk mengelola pesanan masuk</p>
+            </div>
             <form id="loginForm">
                 <div class="form-group">
                     <label>Email</label>
-                    <input type="email" id="adminEmail" value="admin@circlelaundry.com" required>
+                    <div class="input-wrapper">
+                        <input type="email" id="adminEmail" value="admin@circlelaundry.com" required>
+                        <i class="fas fa-envelope"></i>
+                    </div>
                 </div>
                 <div class="form-group">
                     <label>Password</label>
-                    <input type="password" id="adminPassword" value="admin123" required>
+                    <div class="input-wrapper">
+                        <input type="password" id="adminPassword" value="admin123" required>
+                        <i class="fas fa-key"></i>
+                    </div>
                 </div>
-                <button type="submit" class="btn-submit">Masuk Dashboard</button>
-                <button type="button" class="btn-close" style="width: 100%; margin-top: 1rem;" onclick="closeAdminLogin()">Batal</button>
+                <button type="submit" class="btn-submit" style="background: var(--primary); margin-top: 0.5rem;">
+                    Masuk Dashboard
+                </button>
+                <button type="button" class="btn-outline" style="width: 100%; margin-top: 0.75rem; justify-content: center;" onclick="closeAdminLogin()">
+                    Batal
+                </button>
             </form>
-            <p style="text-align: center; margin-top: 1.5rem; font-size: 0.85rem; color: var(--text-light); background: #F1F5F9; padding: 0.75rem; border-radius: 8px;">
-                <i class="fas fa-info-circle"></i> Demo: admin@circlelaundry.com / admin123
-            </p>
         </div>
     </div>
 
     <!-- Admin Dashboard -->
     <div class="admin-dashboard" id="adminDashboard">
         <div class="admin-header">
-            <h2><i class="fas fa-chart-line" style="color: var(--primary);"></i> Dashboard Admin</h2>
-            <button class="btn-close" onclick="closeDashboard()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+                <div class="logo-icon" style="width: 36px; height: 36px; font-size: 1rem;"><i class="fas fa-soap"></i></div>
+                <h2 style="font-size: 1.25rem;">Dashboard Admin</h2>
+            </div>
+            <button class="btn-outline" style="padding: 0.5rem 1rem; font-size: 0.9rem;" onclick="closeDashboard()">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
         </div>
         <div class="admin-content">
             <div class="stats-grid">
@@ -1310,9 +1318,9 @@
                 </div>
             </div>
 
-            <div class="orders-table">
+            <div class="data-table-container">
                 <div class="table-header">
-                    <h3>Daftar Pesanan Terbaru</h3>
+                    <h3 style="font-size: 1.1rem;">Daftar Pesanan Terbaru</h3>
                     <button class="btn-action" onclick="updateOrdersTable()"><i class="fas fa-sync-alt"></i> Refresh</button>
                 </div>
                 <table>
@@ -1334,7 +1342,7 @@
     </div>
 
     <script>
-        // Data Pesanan
+        // --- Data & State ---
         let orders = [
             { id: 'ORD001', name: 'Budi Santoso', service: 'Cuci Setrika', weight: 5, total: 30000, status: 'pending' },
             { id: 'ORD002', name: 'Siti Aminah', service: 'Express 3 Jam', weight: 3, total: 30000, status: 'process' },
@@ -1343,20 +1351,40 @@
             { id: 'ORD005', name: 'Joko Widodo', service: 'Express 3 Jam', weight: 2, total: 20000, status: 'process' }
         ];
 
-        // Mobile Menu Toggle
+        // --- UI Interactions ---
         function toggleMobileMenu() {
-            const navLinks = document.getElementById('navLinks');
-            navLinks.classList.toggle('active');
+            document.getElementById('navLinks').classList.toggle('active');
         }
 
-        // Close mobile menu when clicking a link
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                document.getElementById('navLinks').classList.remove('active');
-            });
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
         });
 
-        // Form Submission
+        // --- Live Estimate Calculator ---
+        function calculateEstimate() {
+            const serviceSelect = document.getElementById('serviceType');
+            const weightInput = document.getElementById('weight');
+            
+            const selectedOption = serviceSelect.options[serviceSelect.selectedIndex];
+            const price = selectedOption.getAttribute('data-price') ? parseInt(selectedOption.getAttribute('data-price')) : 0;
+            const weight = weightInput.value ? parseInt(weightInput.value) : 0;
+            const serviceName = selectedOption.text.split('(')[0].trim() || '-';
+            
+            const total = price * weight;
+
+            document.getElementById('est-service').textContent = serviceName;
+            document.getElementById('est-weight').textContent = weight > 0 ? weight + ' kg' : '0 kg';
+            document.getElementById('est-price').textContent = price > 0 ? 'Rp ' + price.toLocaleString('id-ID') : 'Rp 0';
+            document.getElementById('est-total').textContent = 'Rp ' + total.toLocaleString('id-ID');
+        }
+
+        // --- Form Submission ---
         document.getElementById('orderForm').addEventListener('submit', function(e) {
             e.preventDefault();
             
@@ -1370,19 +1398,14 @@
 
             const serviceNames = {
                 'cuci-setrika': 'Cuci Setrika Reguler',
-                'setrika': 'Setrika Saja',
+                'setrika': 'Setrika Uap Premium',
                 'express': 'Express 3 Jam'
             };
 
-            const prices = {
-                'cuci-setrika': 6000,
-                'setrika': 4000,
-                'express': 10000
-            };
-
+            const prices = { 'cuci-setrika': 6000, 'setrika': 4000, 'express': 10000 };
             const total = prices[service] * weight;
 
-            // GANTI NOMOR DI BAWAH INI DENGAN NOMOR WHATSAPP ANDA YANG SEBENARNYA
+            // GANTI NOMOR INI DENGAN NOMOR WHATSAPP ANDA
             const whatsappNumber = '628**********'; 
             
             const message = `Halo Circle Laundry!%0A%0ASaya ingin memesan layanan laundry:%0A%0A👤 *Nama:* ${name}%0A📱 *No. WA:* ${phone}%0A📍 *Alamat:* ${address}%0A🧺 *Layanan:* ${serviceNames[service]}%0A⚖️ *Berat:* ${weight} kg%0A📅 *Tanggal Jemput:* ${date}%0A📝 *Catatan:* ${notes}%0A💰 *Total Estimasi:* Rp ${total.toLocaleString('id-ID')}%0A%0ATerima kasih!`;
@@ -1402,9 +1425,10 @@
             
             alert('Pesanan berhasil dibuat! Anda akan diarahkan ke WhatsApp.');
             this.reset();
+            calculateEstimate(); // Reset estimate display
         });
 
-        // Admin Login Functions
+        // --- Admin Functions ---
         function showAdminLogin() {
             document.getElementById('adminLogin').classList.add('active');
         }
@@ -1431,18 +1455,13 @@
             document.getElementById('adminDashboard').classList.remove('active');
         }
 
-        // Update Orders Table & Stats
         function updateOrdersTable() {
             const tbody = document.getElementById('ordersTableBody');
             tbody.innerHTML = '';
 
             orders.forEach(order => {
                 const statusClass = `status-${order.status}`;
-                const statusText = {
-                    'pending': 'Pending',
-                    'process': 'Diproses',
-                    'done': 'Selesai'
-                }[order.status];
+                const statusText = { 'pending': 'Pending', 'process': 'Diproses', 'done': 'Selesai' }[order.status];
 
                 const row = `
                     <tr>
@@ -1462,7 +1481,6 @@
                 tbody.innerHTML += row;
             });
 
-            // Update Stats
             document.getElementById('todayOrders').textContent = orders.length;
             document.getElementById('pendingOrders').textContent = orders.filter(o => o.status === 'pending').length;
             const revenue = orders.reduce((sum, o) => sum + o.total, 0);
@@ -1479,29 +1497,24 @@
             }
         }
 
-        // Scroll Reveal Animation
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: "0px 0px -50px 0px"
-        };
-
+        // --- Scroll Reveal Animation ---
+        const observerOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
         const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
+            entries.forEach((entry, index) => {
                 if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
+                    // Stagger animation for grid items
+                    setTimeout(() => {
+                        entry.target.classList.add('active');
+                    }, index * 100); 
                 }
             });
         }, observerOptions);
 
-        document.querySelectorAll('.reveal').forEach(el => {
-            observer.observe(el);
-        });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-        // Set minimum date to today for pickup
+        // --- Init ---
         const today = new Date().toISOString().split('T')[0];
         document.getElementById('pickupDate').setAttribute('min', today);
-
-        // Initialize
         updateOrdersTable();
     </script>
 </body>
